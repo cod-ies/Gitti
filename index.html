@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gitti's Waldwirtschaft – Gemütlich im Grünen</title>
+  <meta name="description" content="Erleben Sie traditionelle bayerische Küche in idyllischer Waldlage. Reservieren Sie jetzt Ihren Tisch bei Gitti's Waldwirtschaft.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Variables ── */
+    :root {
+      --f-dark:    #020d05;
+      --f-900:     #071a0c;
+      --f-800:     #0f2b17;
+      --f-700:     #1a4728;
+      --f-600:     #2d6a3f;
+      --f-500:     #3d8a55;
+      --f-400:     #5aaa71;
+      --brown:     #6b3a1e;
+      --brown-l:   #a06030;
+      --gold:      #c49a2c;
+      --gold-l:    #dbb84a;
+      --cream:     #fdf8f0;
+      --cream-2:   #f5e6c8;
+      --cream-3:   #e8d5a8;
+      --text:      #1a1a18;
+      --muted:     #5a5a54;
+      --radius:    12px;
+      --shadow:    0 4px 24px rgba(0,0,0,.08);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,.14);
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.2; }
+    .script { font-family: 'Dancing Script', cursive; }
+
+    /* ── Layout ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .section-label { font-size: .75rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 20px; }
+    .section-sub { font-size: 1.05rem; color: var(--muted); max-width: 560px; line-height: 1.7; }
+
+    /* ── Buttons ── */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 50px; font-size: .95rem; font-weight: 500; cursor: pointer; border: none; transition: all .25s; text-decoration: none; }
+    .btn-primary { background: var(--gold); color: #fff; }
+    .btn-primary:hover { background: var(--gold-l); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(196,154,44,.35); }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+    .btn-outline:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+    .btn-dark { background: var(--f-700); color: #fff; }
+    .btn-dark:hover { background: var(--f-600); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(45,106,63,.35); }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 72px;
+      background: rgba(2,13,5,.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: background .3s;
+    }
+    nav.scrolled { background: rgba(2,13,5,.96); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-icon { width: 36px; height: 36px; }
+    .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #fff; }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { color: rgba(255,255,255,.75); font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { padding: 10px 22px; font-size: .875rem; }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .nav-toggle span { width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all .3s; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, #020d05 0%, #071a0c 20%, #0f2b17 45%, #1a4728 72%, #2d5a3d 100%);
+    }
+    .hero-trees { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+    .hero-fog {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 220px;
+      background: linear-gradient(to top, rgba(253,248,240,.06) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .star {
+      position: absolute; border-radius: 50%;
+      background: rgba(255,255,220,.7); animation: twinkle 3s infinite;
+    }
+    @keyframes twinkle { 0%,100%{opacity:.6;} 50%{opacity:.15;} }
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 120px 24px 80px; }
+    .hero-eyebrow { font-family: 'Dancing Script', cursive; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--gold-l); margin-bottom: 8px; opacity: 0; animation: fadeUp .8s .2s forwards; }
+    .hero-title { font-size: clamp(3.5rem, 9vw, 7.5rem); color: #fff; line-height: 1; letter-spacing: -.02em; opacity: 0; animation: fadeUp .8s .4s forwards; }
+    .hero-title em { display: block; font-style: italic; color: var(--cream-3); }
+    .hero-tagline { font-size: clamp(1rem, 2vw, 1.25rem); color: rgba(255,255,255,.6); margin: 24px 0 40px; letter-spacing: .05em; opacity: 0; animation: fadeUp .8s .6s forwards; }
+    .hero-badge { display: inline-block; font-size: .8rem; color: rgba(255,255,255,.4); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeUp .8s .8s forwards; }
+    .hero-scroll { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,.4); font-size: .75rem; letter-spacing: .1em; animation: bounce 2s infinite; }
+    .hero-scroll svg { opacity: .5; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);} }
+
+    /* ── Features strip ── */
+    .features { padding: 64px 0; background: #fff; border-bottom: 1px solid var(--cream-2); }
+    .features-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px; }
+    .feature { text-align: center; }
+    .feature-icon { width: 56px; height: 56px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--f-600); }
+    .feature h4 { font-size: 1rem; margin-bottom: 6px; }
+    .feature p { font-size: .875rem; color: var(--muted); }
+
+    /* ── About ── */
+    .about { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-visual { position: relative; }
+    .about-img-box {
+      aspect-ratio: 4/5; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(135deg, var(--f-800) 0%, var(--f-600) 50%, var(--f-500) 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-img-inner { text-align: center; color: rgba(255,255,255,.7); padding: 40px; }
+    .about-img-inner svg { width: 80px; height: 80px; opacity: .5; margin-bottom: 16px; }
+    .about-img-inner p { font-size: .9rem; }
+    .about-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--gold); color: #fff; border-radius: 50%;
+      width: 100px; height: 100px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      font-family: 'Playfair Display', serif; box-shadow: var(--shadow);
+    }
+    .about-badge .year { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+    .about-badge .since { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+    .about-text blockquote { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-style: italic; color: var(--f-700); border-left: 3px solid var(--gold); padding-left: 20px; margin: 24px 0; }
+    .about-stats { display: flex; gap: 40px; margin-top: 32px; }
+    .stat .num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--f-700); }
+    .stat .lbl { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* ── Menu ── */
+    .menu { background: #fff; }
+    .menu-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
+    .tab-btn {
+      padding: 10px 24px; border-radius: 50px; border: 1.5px solid var(--cream-3);
+      background: transparent; cursor: pointer; font-size: .9rem; color: var(--muted);
+      transition: all .2s; font-family: inherit;
+    }
+    .tab-btn.active { background: var(--f-700); color: #fff; border-color: var(--f-700); }
+    .tab-btn:hover:not(.active) { border-color: var(--f-600); color: var(--f-600); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .dish-card { background: var(--cream); border-radius: var(--radius); padding: 24px; transition: all .25s; border: 1px solid transparent; }
+    .dish-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--cream-3); }
+    .dish-tag { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .dish-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
+    .dish-desc { font-size: .875rem; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+    .dish-footer { display: flex; justify-content: space-between; align-items: center; }
+    .dish-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--f-700); font-weight: 600; }
+    .dish-badge { font-size: .7rem; background: var(--cream-3); padding: 3px 10px; border-radius: 20px; color: var(--muted); }
+
+    /* ── AI Section ── */
+    .ai-section { background: var(--f-800); color: #fff; }
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .ai-label { color: var(--gold-l); }
+    .ai-title { color: #fff; }
+    .ai-sub { color: rgba(255,255,255,.65); }
+    .ai-features { margin: 32px 0; display: flex; flex-direction: column; gap: 16px; }
+    .ai-feat { display: flex; align-items: flex-start; gap: 14px; }
+    .ai-feat-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold-l); }
+    .ai-feat-text h4 { font-size: .95rem; margin-bottom: 3px; color: #fff; }
+    .ai-feat-text p { font-size: .85rem; color: rgba(255,255,255,.55); }
+    .ai-mockup { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 24px; }
+    .ai-mockup-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .ai-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--f-600), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: .85rem; }
+    .ai-mockup-name { font-size: .9rem; color: #fff; }
+    .ai-mockup-status { font-size: .75rem; color: var(--f-400); }
+    .ai-bubble { border-radius: 16px; padding: 12px 16px; font-size: .875rem; line-height: 1.5; margin-bottom: 10px; max-width: 85%; }
+    .ai-bubble.bot { background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); border-radius: 4px 16px 16px 16px; }
+    .ai-bubble.user { background: var(--f-600); color: #fff; border-radius: 16px 4px 16px 16px; margin-left: auto; }
+    .ai-input-bar { display: flex; gap: 10px; margin-top: 16px; }
+    .ai-input-bar input { flex: 1; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); border-radius: 50px; padding: 10px 16px; color: #fff; font-size: .875rem; font-family: inherit; outline: none; }
+    .ai-input-bar input::placeholder { color: rgba(255,255,255,.35); }
+    .ai-send { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+
+    /* ── Reservations ── */
+    .reservations { background: var(--cream); }
+    .res-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+    .res-info { padding-top: 16px; }
+    .res-contact-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+    .res-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--cream-2); display: flex; align-items: center; justify-content: center; color: var(--f-600); flex-shrink: 0; }
+    .res-contact-item h4 { font-size: .875rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+    .res-contact-item p { font-size: 1rem; color: var(--text); }
+    .res-form { background: #fff; border-radius: 20px; padding: 40px; box-shadow: var(--shadow); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: .8rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 16px; border-radius: var(--radius); border: 1.5px solid var(--cream-3);
+      font-size: .9rem; font-family: inherit; color: var(--text); background: var(--cream);
+      transition: border-color .2s, box-shadow .2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--f-600); box-shadow: 0 0 0 3px rgba(45,106,63,.1); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-success { display: none; text-align: center; padding: 24px; }
+    .form-success .check { width: 56px; height: 56px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--f-600); }
+    .form-success h3 { margin-bottom: 8px; }
+    .form-success p { color: var(--muted); font-size: .9rem; }
+
+    /* ── Gallery ── */
+    .gallery { background: var(--f-900); padding: 80px 0; }
+    .gallery .section-title, .gallery .section-label { color: #fff; }
+    .gallery .section-sub { color: rgba(255,255,255,.5); }
+    .gallery-header { margin-bottom: 48px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 240px); gap: 16px; }
+    .gallery-item { border-radius: var(--radius); overflow: hidden; position: relative; cursor: pointer; }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item-bg { width: 100%; height: 100%; transition: transform .4s; }
+    .gallery-item:hover .gallery-item-bg { transform: scale(1.05); }
+    .gallery-item-overlay { position: absolute; inset: 0; background: rgba(2,13,5,.4); display: flex; align-items: flex-end; padding: 20px; opacity: 0; transition: opacity .3s; }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .gallery-item-label { color: #fff; font-size: .875rem; font-weight: 500; }
+    .g1 { background: linear-gradient(160deg, #1a4728 0%, #2d6a3f 50%, #3d8a55 100%); }
+    .g2 { background: linear-gradient(135deg, #0f2b17 0%, #4a2015 100%); }
+    .g3 { background: linear-gradient(135deg, #2d4a1e 0%, #5a7a30 100%); }
+    .g4 { background: linear-gradient(135deg, #1a3020 0%, #2d5a3d 100%); }
+    .g5 { background: linear-gradient(135deg, #3d1a0a 0%, #8b4513 100%); }
+
+    /* ── Testimonials ── */
+    .testimonials { background: #fff; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+    .testi-card { background: var(--cream); border-radius: var(--radius); padding: 28px; }
+    .testi-stars { color: var(--gold); margin-bottom: 16px; font-size: 1.1rem; }
+    .testi-text { font-size: .95rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 600; color: #fff; }
+    .testi-name { font-size: .875rem; font-weight: 600; }
+    .testi-date { font-size: .75rem; color: var(--muted); }
+
+    /* ── Hours ── */
+    .hours { background: var(--cream); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .hours-table { width: 100%; }
+    .hours-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--cream-2); }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font-weight: 500; }
+    .hours-time { color: var(--f-600); font-weight: 500; }
+    .hours-time.closed { color: var(--muted); }
+    .map-box { aspect-ratio: 4/3; border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, var(--f-700) 0%, var(--f-600) 100%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.5); text-align: center; box-shadow: var(--shadow); }
+    .map-box p { font-size: .875rem; margin-top: 12px; }
+
+    /* ── Contact ── */
+    .contact { background: var(--f-dark); color: #fff; padding: 80px 0; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .contact-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 32px; text-align: center; }
+    .contact-card-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--gold-l); }
+    .contact-card h4 { margin-bottom: 8px; color: #fff; }
+    .contact-card p { color: rgba(255,255,255,.55); font-size: .9rem; }
+    .contact-card a { color: var(--gold-l); }
+
+    /* ── Footer ── */
+    footer { background: var(--f-dark); border-top: 1px solid rgba(255,255,255,.06); padding: 48px 0 32px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,.45); font-size: .875rem; transition: color .2s; }
+    .footer-links a:hover { color: rgba(255,255,255,.85); }
+    .footer-copy { color: rgba(255,255,255,.25); font-size: .8rem; width: 100%; text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.06); margin-top: 16px; }
+
+    /* ── AI Chat Widget ── */
+    .chat-fab { position: fixed; bottom: 32px; right: 32px; z-index: 200; }
+    .chat-fab-btn {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--f-600), var(--f-700));
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: #fff; box-shadow: 0 8px 32px rgba(45,106,63,.45);
+      transition: all .25s;
+    }
+    .chat-fab-btn:hover { transform: scale(1.08); box-shadow: 0 12px 40px rgba(45,106,63,.55); }
+    .chat-badge { position: absolute; top: -4px; right: -4px; width: 20px; height: 20px; background: var(--gold); border-radius: 50%; font-size: .65rem; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+    .chat-panel {
+      position: fixed; bottom: 106px; right: 32px; z-index: 200;
+      width: 360px; border-radius: 20px; overflow: hidden;
+      background: #fff; box-shadow: 0 24px 80px rgba(0,0,0,.2);
+      display: none; flex-direction: column;
+      border: 1px solid rgba(0,0,0,.06);
+      max-height: 520px;
+    }
+    .chat-panel.open { display: flex; animation: slideUp .3s ease; }
+    @keyframes slideUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+    .chat-panel-header {
+      background: linear-gradient(135deg, var(--f-800), var(--f-600));
+      padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+    }
+    .chat-panel-avatar { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+    .chat-panel-info { flex: 1; }
+    .chat-panel-name { font-size: .9rem; font-weight: 600; color: #fff; }
+    .chat-panel-status { font-size: .75rem; color: rgba(255,255,255,.65); }
+    .chat-close { background: none; border: none; cursor: pointer; color: rgba(255,255,255,.7); padding: 4px; transition: color .2s; }
+    .chat-close:hover { color: #fff; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { display: flex; flex-direction: column; max-width: 85%; }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.bot { align-self: flex-start; }
+    .msg-bubble { padding: 10px 14px; border-radius: 16px; font-size: .875rem; line-height: 1.55; }
+    .msg.bot .msg-bubble { background: var(--cream); color: var(--text); border-radius: 4px 16px 16px 16px; }
+    .msg.user .msg-bubble { background: var(--f-700); color: #fff; border-radius: 16px 4px 16px 16px; }
+    .msg-time { font-size: .7rem; color: var(--muted); margin-top: 4px; }
+    .typing { display: flex; align-items: center; gap: 5px; padding: 12px 16px; background: var(--cream); border-radius: 4px 16px 16px 16px; align-self: flex-start; }
+    .typing span { width: 7px; height: 7px; background: var(--muted); border-radius: 50%; animation: typingDot 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes typingDot { 0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-6px);} }
+    .chat-input-area { padding: 16px; border-top: 1px solid var(--cream-2); display: flex; gap: 10px; }
+    .chat-input { flex: 1; border: 1.5px solid var(--cream-3); border-radius: 50px; padding: 10px 16px; font-size: .875rem; font-family: inherit; outline: none; transition: border-color .2s; }
+    .chat-input:focus { border-color: var(--f-600); }
+    .chat-send { width: 40px; height: 40px; border-radius: 50%; background: var(--f-700); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; transition: background .2s; }
+    .chat-send:hover { background: var(--f-600); }
+    .chat-quick-replies { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 12px; }
+    .quick-reply { font-size: .75rem; padding: 6px 14px; border-radius: 20px; border: 1.5px solid var(--cream-3); background: transparent; cursor: pointer; color: var(--muted); font-family: inherit; transition: all .2s; }
+    .quick-reply:hover { border-color: var(--f-600); color: var(--f-600); }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ── Mobile ── */
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: flex; }
+      nav.menu-open .nav-links { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: rgba(2,13,5,.97); padding: 24px 40px; gap: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+      nav.menu-open .nav-cta { display: inline-flex; margin: 0 40px 24px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid, .ai-grid, .res-grid, .hours-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-badge { right: 20px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: span 1; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .chat-panel { width: calc(100vw - 32px); right: 16px; }
+      .chat-fab { right: 16px; bottom: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-stats { gap: 24px; }
+    }
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .hero-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav id="nav">
+  <a class="nav-logo" href="#hero">
+    <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 3C10 10 6 16 6 22c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6-4-12-12-19z" fill="#2d6a3f"/>
+      <path d="M18 10c-4 5-6 9-6 13 0 3.314 2.686 6 6 6s6-2.686 6-6c0-4-2-8-6-13z" fill="#5aaa71"/>
+    </svg>
+    <span class="nav-logo-text">Gitti's <span>Waldwirtschaft</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Über uns</a></li>
+    <li><a href="#menu">Speisekarte</a></li>
+    <li><a href="#reservations">Reservierung</a></li>
+    <li><a href="#hours">Öffnungszeiten</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <a href="#reservations" class="btn btn-primary nav-cta">Tisch reservieren</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero" id="hero">
+  <div class="hero-stars" id="heroStars"></div>
+  <!-- Forest silhouettes -->
+  <svg class="hero-trees" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="0,300 80,100 160,300" fill="#020d05"/>
+    <polygon points="60,300 130,130 200,300" fill="#071a0c"/>
+    <polygon points="140,300 220,80 300,300" fill="#020d05"/>
+    <polygon points="240,300 310,150 380,300" fill="#071a0c"/>
+    <polygon points="320,300 400,60 480,300" fill="#020d05"/>
+    <polygon points="400,300 480,120 560,300" fill="#071a0c"/>
+    <polygon points="500,300 570,90 640,300" fill="#020d05"/>
+    <polygon points="600,300 670,140 740,300" fill="#071a0c"/>
+    <polygon points="680,300 760,70 840,300" fill="#020d05"/>
+    <polygon points="780,300 850,110 920,300" fill="#071a0c"/>
+    <polygon points="860,300 940,85 1020,300" fill="#020d05"/>
+    <polygon points="960,300 1030,130 1100,300" fill="#071a0c"/>
+    <polygon points="1040,300 1120,75 1200,300" fill="#020d05"/>
+    <polygon points="1140,300 1210,110 1280,300" fill="#071a0c"/>
+    <polygon points="1220,300 1300,90 1380,300" fill="#020d05"/>
+    <polygon points="1320,300 1390,130 1460,300" fill="#071a0c"/>
+    <rect x="0" y="260" width="1440" height="40" fill="#020d05"/>
+  </svg>
+  <div class="hero-fog"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow script">Willkommen bei</p>
+    <h1 class="hero-title">Gitti's<em>Waldwirtschaft</em></h1>
+    <p class="hero-tagline">Wo der Wald Tisch deckt</p>
+    <span class="hero-badge">Seit 1985 · Traditionelle Bayerische Küche</span>
+    <div class="hero-actions">
+      <a href="#reservations" class="btn btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Jetzt reservieren
+      </a>
+      <a href="#menu" class="btn btn-outline">Speisekarte entdecken</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- ── Features ── -->
+<div class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10H2A10 10 0 0 1 12 2z"/><path d="M7 12v8m10-8v8M3 20h18"/></svg>
+        </div>
+        <h4>Regionale Zutaten</h4>
+        <p>Frisch vom Bauernhof &amp; aus dem Wald</p>
+      </div>
+      <div class="feature reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Traditionsrezepte</h4>
+        <p>Echte bayerische Küche seit 1985</p>
+      </div>
+      <div class="feature reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h4>Biergarten</h4>
+        <p>120 Plätze mit Waldblick</p>
+      </div>
+      <div class="feature reveal reveal-delay-3">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h4>Familienfreundlich</h4>
+        <p>Kinderkarte &amp; große Gruppen willkommen</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── About ── -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-box">
+          <div class="about-img-inner">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 5C22 20 14 32 14 46c0 14.36 11.64 26 26 26s26-11.64 26-26c0-14-8-26-26-41z" fill="rgba(255,255,255,.15)"/>
+              <path d="M40 20c-8 9-12 17-12 26 0 6.627 5.373 12 12 12s12-5.373 12-12c0-9-4-17-12-26z" fill="rgba(255,255,255,.2)"/>
+            </svg>
+            <p>Unser Waldrestaurant</p>
+          </div>
+        </div>
+        <div class="about-badge">
+          <span class="year">40+</span>
+          <span class="since">Jahre Tradition</span>
+        </div>
+      </div>
+      <div class="about-text reveal reveal-delay-1">
+        <p class="section-label">Unsere Geschichte</p>
+        <h2 class="section-title">Gemütlichkeit seit Generationen</h2>
+        <p class="section-sub">Was 1985 als kleines Wirtshaus mitten im Wald begann, ist heute eine feste Institution der bayerischen Gastfreundschaft. Gitti Huber empfing ihre ersten Gäste mit selbst gebackenem Brot und hausgemachtem Obazda — eine Tradition, die bis heute lebt.</p>
+        <blockquote>„Bei uns isst man, wie's die Großmutter gemacht hat — mit Liebe, regionalen Zutaten und einem Maßkrug frischem Bier."</blockquote>
+        <p style="color:var(--muted); font-size:.9rem;">Heute führt die Familie das Restaurant in zweiter Generation, mit denselben Werten: Frische, Herzlichkeit und echte bayerische Küche.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="num">120</div><div class="lbl">Biergarten-Plätze</div></div>
+          <div class="stat"><div class="num">40+</div><div class="lbl">Gerichte auf Karte</div></div>
+          <div class="stat"><div class="num">1985</div><div class="lbl">Gegründet</div></div>
+        </div>
+        <a href="#reservations" class="btn btn-dark" style="margin-top:32px;">Tisch reservieren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Menu ── -->
+<section class="section menu" id="menu">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Unsere Küche</p>
+      <h2 class="section-title">Die Speisekarte</h2>
+      <p class="section-sub" style="margin-bottom:40px;">Traditionelle bayerische Gerichte aus regionalen Zutaten — täglich frisch zubereitet.</p>
+    </div>
+    <div class="menu-tabs reveal reveal-delay-1">
+      <button class="tab-btn active" data-tab="starters">Vorspeisen</button>
+      <button class="tab-btn" data-tab="mains">Hauptspeisen</button>
+      <button class="tab-btn" data-tab="desserts">Desserts</button>
+      <button class="tab-btn" data-tab="drinks">Getränke</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-starters">
+      <div class="dish-card reveal"><span class="dish-tag">Klassiker</span><div class="dish-name">Obazda mit Brezn</div><div class="dish-desc">Traditioneller bayerischer Frischkäse mit gerösteter Brezel und Butterradieschen</div><div class="dish-footer"><span class="dish-price">€ 8,50</span><span class="dish-badge">Vegetarisch</span></div></div>
+      <div class="dish-card reveal reveal-delay-1"><span class="dish-tag">Hausgemacht</span><div class="dish-name">Leberknödelsuppe</div><div class="dish-desc">Klare Fleischbrühe mit zwei großen Leberknödeln nach Omas Rezept</div><div class="dish-footer"><span class="dish-price">€ 7,50</span></div></div>
+      <div class="dish-card reveal reveal-delay-2"><span class="dish-tag">Saisonal</span><div class="dish-name">Waldpilzsuppe</div><div class="dish-desc">Cremige Suppe aus frischen Waldpilzen mit Crème fraîche und geröstetem Brot</div><div class="dish-footer"><span class="dish-price">€ 8,00</span><span class="dish-badge">Vegetarisch</span></div></div>
+      <div class="dish-card reveal reveal-delay-3"><span class="dish-tag">Einfach gut</span><div class="dish-name">Rettich mit Kräuterbutter</div><div class="dish-desc">Frischer Rettich in der Spirale mit hausgemachter Kräuterbutter und Salzbrezn</div><div class="dish-footer"><span class="dish-price">€ 5,50</span><span class="dish-badge">Vegetarisch</span></div></div>
+    </div>
+
+    <div class="tab-panel" id="tab-mains">
+      <div class="dish-card reveal"><span class="dish-tag">Spezialität</span><div class="dish-name">Schweinshaxe</div><div class="dish-desc">Knusprig geröstete Schweinshaxe mit Sauerkraut und Kartoffelknödeln</div><div class="dish-footer"><span class="dish-price">€ 18,50</span></div></div>
+      <div class="dish-card reveal reveal-delay-1"><span class="dish-tag">Klassiker</span><div class="dish-name">Wiener Schnitzel</div><div class="dish-desc">Goldbraunes Kalbsschnitzel mit Kartoffelsalat und Preiselbeeren</div><div class="dish-footer"><span class="dish-price">€ 16,50</span></div></div>
+      <div class="dish-card reveal reveal-delay-2"><span class="dish-tag">Hausgemacht</span><div class="dish-name">Zwiebelrostbraten</div><div class="dish-desc">Gebratenes Rindfleisch mit Röstzwiebeln, Bratensauce und Semmelknödel</div><div class="dish-footer"><span class="dish-price">€ 19,50</span></div></div>
+      <div class="dish-card reveal reveal-delay-3"><span class="dish-tag">Regional</span><div class="dish-name">Forelle Müllerin Art</div><div class="dish-desc">Frische Bachforelle aus regionalem Fang, mit Mandelbutter und Petersilienkartoffeln</div><div class="dish-footer"><span class="dish-price">€ 17,50</span></div></div>
+      <div class="dish-card reveal"><span class="dish-tag">Vegetarisch</span><div class="dish-name">Käsespätzle</div><div class="dish-desc">Hausgemachte Spätzle mit geriebenem Allgäuer Bergkäse und Röstzwiebeln überbacken</div><div class="dish-footer"><span class="dish-price">€ 13,50</span><span class="dish-badge">Vegetarisch</span></div></div>
+      <div class="dish-card reveal reveal-delay-1"><span class="dish-tag">Saisonal</span><div class="dish-name">Wildgulasch</div><div class="dish-desc">Zartes Wildschweingulasch mit Semmelknödeln und Preiselbeerkompott (Oktober–März)</div><div class="dish-footer"><span class="dish-price">€ 21,50</span><span class="dish-badge">Saisonal</span></div></div>
+    </div>
+
+    <div class="tab-panel" id="tab-desserts">
+      <div class="dish-card reveal"><span class="dish-tag">Muss man probieren</span><div class="dish-name">Kaiserschmarrn</div><div class="dish-desc">Fluffiger Kaiserschmarrn mit Zwetschgenröster und Puderzucker</div><div class="dish-footer"><span class="dish-price">€ 9,50</span></div></div>
+      <div class="dish-card reveal reveal-delay-1"><span class="dish-tag">Hausgebacken</span><div class="dish-name">Apfelstrudel</div><div class="dish-desc">Warmer Apfelstrudel mit Zimt und hausgemachter Vanillesauce</div><div class="dish-footer"><span class="dish-price">€ 7,50</span></div></div>
+      <div class="dish-card reveal reveal-delay-2"><span class="dish-tag">Klassiker</span><div class="dish-name">Schwarzwälder Kirschtorte</div><div class="dish-desc">Hausgemachte Torte mit Kirschen, Sahne und Kirschlikör</div><div class="dish-footer"><span class="dish-price">€ 6,50</span></div></div>
+      <div class="dish-card reveal reveal-delay-3"><span class="dish-tag">Traditionell</span><div class="dish-name">Bayerische Creme</div><div class="dish-desc">Klassische bayerische Vanillecreme mit frischen Beeren und Minze</div><div class="dish-footer"><span class="dish-price">€ 7,00</span></div></div>
+    </div>
+
+    <div class="tab-panel" id="tab-drinks">
+      <div class="dish-card reveal"><span class="dish-tag">Vom Fass</span><div class="dish-name">Augustiner Hell</div><div class="dish-desc">Frisch gezapftes Augustiner Helles, die Münchner Traditionsbrauerei</div><div class="dish-footer"><span class="dish-price">€ 4,80</span><span class="dish-badge">0,5 l</span></div></div>
+      <div class="dish-card reveal reveal-delay-1"><span class="dish-tag">Alkoholfrei</span><div class="dish-name">Maß Zitronenradler</div><div class="dish-desc">Hausgemachter Radler mit frisch gepresstem Zitronensaft</div><div class="dish-footer"><span class="dish-price">€ 5,20</span><span class="dish-badge">1,0 l</span></div></div>
+      <div class="dish-card reveal reveal-delay-2"><span class="dish-tag">Regional</span><div class="dish-name">Apfelsaftschorle</div><div class="dish-desc">Naturtrüber Apfelsaft aus bayerischen Streuobstwiesen mit Mineralwasser</div><div class="dish-footer"><span class="dish-price">€ 3,80</span><span class="dish-badge">0,5 l</span></div></div>
+      <div class="dish-card reveal reveal-delay-3"><span class="dish-tag">Zum Abschluss</span><div class="dish-name">Obstler</div><div class="dish-desc">Bayerischer Obstbrand aus der Region, der perfekte Digestif</div><div class="dish-footer"><span class="dish-price">€ 3,50</span><span class="dish-badge">2 cl</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI Section ── -->
+<section class="section ai-section" id="ai">
+  <div class="container">
+    <div class="ai-grid">
+      <div>
+        <p class="section-label ai-label">KI-Assistent</p>
+        <h2 class="section-title ai-title reveal">Ihr digitaler Gastgeber</h2>
+        <p class="section-sub ai-sub reveal reveal-delay-1">Haben Sie Fragen zur Speisekarte, Öffnungszeiten oder Reservierungen? Unser KI-Assistent antwortet sofort — auf Deutsch und Englisch.</p>
+        <div class="ai-features reveal reveal-delay-2">
+          <div class="ai-feat">
+            <div class="ai-feat-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="ai-feat-text"><h4>Speisekarte erkunden</h4><p>Gerichte, Zutaten und Allergene erfragen</p></div>
+          </div>
+          <div class="ai-feat">
+            <div class="ai-feat-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="ai-feat-text"><h4>Reservierung anfragen</h4><p>Verfügbarkeit prüfen und Tipps erhalten</p></div>
+          </div>
+          <div class="ai-feat">
+            <div class="ai-feat-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="ai-feat-text"><h4>Sofortiger Support</h4><p>24/7 verfügbar, keine Wartezeit</p></div>
+          </div>
+        </div>
+        <button class="btn btn-primary reveal reveal-delay-3" style="margin-top:32px;" onclick="openChat()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Jetzt fragen
+        </button>
+      </div>
+      <div class="ai-mockup reveal reveal-delay-2">
+        <div class="ai-mockup-header">
+          <div class="ai-avatar">🌿</div>
+          <div>
+            <div class="ai-mockup-name">Gitti's Assistent</div>
+            <div class="ai-mockup-status">● Online</div>
+          </div>
+        </div>
+        <div class="ai-bubble bot">Hallo! Ich bin Ihr digitaler Assistent. Wie kann ich Ihnen helfen?</div>
+        <div class="ai-bubble user">Habt ihr auch vegetarische Gerichte?</div>
+        <div class="ai-bubble bot">Ja, wir haben mehrere vegetarische Optionen! Besonders beliebt sind unsere Käsespätzle (€13,50), Waldpilzsuppe (€8,00) und der Obazda mit Brezn (€8,50). Alle frisch zubereitet! 🌱</div>
+        <div class="ai-input-bar">
+          <input type="text" placeholder="Ihre Frage eingeben..." disabled>
+          <button class="ai-send" onclick="openChat()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Reservations ── -->
+<section class="section reservations" id="reservations">
+  <div class="container">
+    <div class="res-grid">
+      <div class="res-info reveal">
+        <p class="section-label">Tisch buchen</p>
+        <h2 class="section-title">Reservierung</h2>
+        <p class="section-sub" style="margin-bottom:36px;">Sichern Sie sich Ihren Tisch — für ein romantisches Abendessen, einen Familienausflug oder eine Firmenfeier im Wald.</p>
+        <div class="res-contact-item">
+          <div class="res-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.91-1.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 15z"/></svg></div>
+          <div><h4>Telefon</h4><p>+49 89 123 456 789</p></div>
+        </div>
+        <div class="res-contact-item">
+          <div class="res-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><h4>E-Mail</h4><p>info@gittis-waldwirtschaft.de</p></div>
+        </div>
+        <div class="res-contact-item">
+          <div class="res-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><h4>Gruppen</h4><p>Ab 10 Personen bitte telefonisch anfragen</p></div>
+        </div>
+      </div>
+      <div class="res-form reveal reveal-delay-1">
+        <div id="resFormWrap">
+          <h3 style="margin-bottom:24px;font-size:1.4rem;">Tisch reservieren</h3>
+          <form id="resForm">
+            <div class="form-row">
+              <div class="form-group"><label>Vorname</label><input type="text" name="firstname" required placeholder="Hans"></div>
+              <div class="form-group"><label>Nachname</label><input type="text" name="lastname" required placeholder="Müller"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>E-Mail</label><input type="email" name="email" required placeholder="hans@example.de"></div>
+              <div class="form-group"><label>Telefon</label><input type="tel" name="phone" placeholder="+49 89 ..."></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Datum</label><input type="date" name="date" required></div>
+              <div class="form-group"><label>Uhrzeit</label>
+                <select name="time" required>
+                  <option value="">Bitte wählen</option>
+                  <option>11:30</option><option>12:00</option><option>12:30</option>
+                  <option>13:00</option><option>13:30</option><option>18:00</option>
+                  <option>18:30</option><option>19:00</option><option>19:30</option>
+                  <option>20:00</option><option>20:30</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Anzahl Personen</label>
+              <select name="guests" required>
+                <option value="">Bitte wählen</option>
+                <option>1 Person</option><option>2 Personen</option><option>3 Personen</option>
+                <option>4 Personen</option><option>5 Personen</option><option>6 Personen</option>
+                <option>7–9 Personen</option><option>10+ Personen</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Anmerkungen (optional)</label><textarea name="notes" placeholder="Allergien, besondere Wünsche, Anlass..."></textarea></div>
+            <button type="submit" class="btn btn-dark" style="width:100%;justify-content:center;">
+              Reservierung anfragen
+            </button>
+          </form>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="check"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3>Anfrage erhalten!</h3>
+          <p>Wir bestätigen Ihre Reservierung innerhalb von 24 Stunden per E-Mail oder Telefon. Wir freuen uns auf Ihren Besuch!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Gallery ── -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <p class="section-label">Impressionen</p>
+      <h2 class="section-title">Waldwirtschaft erleben</h2>
+      <p class="section-sub">Gemütliche Atmosphäre, rustikales Flair und die Ruhe des Waldes direkt vor der Tür.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <div class="gallery-item-bg g1" style="height:100%;display:flex;align-items:center;justify-content:center;">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M32 4C18 18 10 28 10 40c0 12.15 9.85 22 22 22s22-9.85 22-22c0-12-8-22-22-36z" fill="rgba(255,255,255,.2)"/></svg>
+        </div>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Biergarten im Sommer</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <div class="gallery-item-bg g2" style="height:100%;display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="8" y="24" width="32" height="20" rx="2" fill="rgba(255,255,255,.2)"/><polygon points="4,24 24,8 44,24" fill="rgba(255,255,255,.15)"/></svg>
+        </div>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Gaststube</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <div class="gallery-item-bg g3" style="height:100%;display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="20" r="14" fill="rgba(255,255,255,.2)"/><rect x="20" y="34" width="8" height="10" fill="rgba(255,255,255,.15)"/></svg>
+        </div>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Waldblick</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <div class="gallery-item-bg g4" style="height:100%;display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M8 40 Q24 10 40 40" stroke="rgba(255,255,255,.3)" stroke-width="3" fill="none"/><circle cx="24" cy="26" r="8" fill="rgba(255,255,255,.2)"/></svg>
+        </div>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Unsere Küche</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <div class="gallery-item-bg g5" style="height:100%;display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="6" y="16" width="36" height="24" rx="3" fill="rgba(255,255,255,.2)"/><circle cx="24" cy="28" r="8" fill="rgba(255,255,255,.15)"/></svg>
+        </div>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Schweinshaxe</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ── -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:8px;">
+      <p class="section-label" style="justify-content:center;display:flex;">Was unsere Gäste sagen</p>
+      <h2 class="section-title">Bewertungen</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">„Die Schweinshaxe war außergewöhnlich! Knusprige Haut, zartes Fleisch — genau so wie beim Wirt meiner Kindheit. Der Biergarten mit Waldblick ist einfach traumhaft."</p>
+        <div class="testi-author"><div class="testi-avatar" style="background:var(--f-700);">MK</div><div><div class="testi-name">Markus K.</div><div class="testi-date">September 2024</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">„We visited as a family and were completely charmed. The food is authentic, the service warm and attentive. The Kaiserschmarrn was the best I've ever had. Will definitely return!"</p>
+        <div class="testi-author"><div class="testi-avatar" style="background:var(--brown);">SL</div><div><div class="testi-name">Sophie L.</div><div class="testi-date">August 2024</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">„Wir haben hier unsere Firmenfeier gefeiert — für 25 Personen perfekt organisiert. Das Team war herzlich, das Essen göttlich und die Atmosphäre im Waldrestaurant unvergesslich."</p>
+        <div class="testi-author"><div class="testi-avatar" style="background:var(--gold);">AW</div><div><div class="testi-name">Andrea W.</div><div class="testi-date">Oktober 2024</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Hours & Location ── -->
+<section class="section hours" id="hours">
+  <div class="container">
+    <div class="hours-grid">
+      <div class="reveal">
+        <p class="section-label">Wann wir für Sie da sind</p>
+        <h2 class="section-title">Öffnungszeiten</h2>
+        <div class="hours-table" style="margin-top:32px;">
+          <div class="hours-row"><span class="hours-day">Montag</span><span class="hours-time closed">Ruhetag</span></div>
+          <div class="hours-row"><span class="hours-day">Dienstag – Freitag</span><span class="hours-time">11:30 – 22:00 Uhr</span></div>
+          <div class="hours-row"><span class="hours-day">Samstag & Sonntag</span><span class="hours-time">10:30 – 22:00 Uhr</span></div>
+          <div class="hours-row"><span class="hours-day">Feiertage</span><span class="hours-time">10:30 – 22:00 Uhr</span></div>
+        </div>
+        <p style="margin-top:24px; font-size:.875rem; color:var(--muted); line-height:1.6;">Küche bis 21:00 Uhr. Bei schönem Wetter ist der Biergarten auch nach 22:00 Uhr geöffnet. Telefonische Voranmeldung für Gruppen ab 10 Personen erbeten.</p>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="section-label">Wie Sie uns finden</p>
+        <h2 class="section-title">Anfahrt</h2>
+        <div class="map-box" style="margin-top:32px;">
+          <div>
+            <svg width="48" height="48" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>Waldweg 15<br>80335 München</p>
+          </div>
+        </div>
+        <p style="margin-top:16px; font-size:.875rem; color:var(--muted);">Parkplatz vorhanden · Bushaltestelle 200m · Barrierefrei</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ── -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:48px;" class="reveal">
+      <p class="section-label" style="color:var(--gold-l); justify-content:center; display:flex;">Wir freuen uns auf Sie</p>
+      <h2 class="section-title" style="color:#fff;">Kontakt</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-card-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h4>Adresse</h4>
+        <p>Waldweg 15<br>80335 München</p>
+      </div>
+      <div class="contact-card reveal reveal-delay-1">
+        <div class="contact-card-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.91-1.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 15z"/></svg></div>
+        <h4>Telefon</h4>
+        <p><a href="tel:+4989123456789">+49 89 123 456 789</a></p>
+      </div>
+      <div class="contact-card reveal reveal-delay-2">
+        <div class="contact-card-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <h4>E-Mail</h4>
+        <p><a href="mailto:info@gittis-waldwirtschaft.de">info@gittis-waldwirtschaft.de</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Gitti's <span>Waldwirtschaft</span></div>
+      <div class="footer-links">
+        <a href="#about">Über uns</a>
+        <a href="#menu">Speisekarte</a>
+        <a href="#reservations">Reservierung</a>
+        <a href="#hours">Öffnungszeiten</a>
+        <a href="#contact">Kontakt</a>
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2025 Gitti's Waldwirtschaft · Waldweg 15, 80335 München · Alle Rechte vorbehalten</p>
+  </div>
+</footer>
+
+<!-- ── AI Chat Widget ── -->
+<div class="chat-fab">
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-panel-header">
+      <div class="chat-panel-avatar">🌿</div>
+      <div class="chat-panel-info">
+        <div class="chat-panel-name">Gitti's Assistent</div>
+        <div class="chat-panel-status">● Online – KI-gestützt</div>
+      </div>
+      <button class="chat-close" onclick="closeChat()" aria-label="Schließen">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">
+        <div class="msg-bubble">Hallo! 👋 Ich bin der KI-Assistent von Gitti's Waldwirtschaft. Wie kann ich Ihnen helfen? Ich beantworte Fragen zur Speisekarte, Öffnungszeiten und Reservierungen — auf Deutsch und Englisch!</div>
+        <div class="msg-time">Gerade eben</div>
+      </div>
+    </div>
+    <div class="chat-quick-replies" id="quickReplies">
+      <button class="quick-reply" onclick="sendQuickReply('Was empfehlen Sie heute?')">Empfehlungen?</button>
+      <button class="quick-reply" onclick="sendQuickReply('Welche vegetarischen Gerichte habt ihr?')">Vegetarisch?</button>
+      <button class="quick-reply" onclick="sendQuickReply('Wann habt ihr geöffnet?')">Öffnungszeiten?</button>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Ihre Frage eingeben..." maxlength="500">
+      <button class="chat-send" id="chatSendBtn" onclick="handleSend()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+  <button class="chat-fab-btn" id="chatFabBtn" onclick="toggleChat()" aria-label="KI-Assistent öffnen">
+    <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+  <div class="chat-badge" id="chatBadge">1</div>
+</div>
+
+<script>
+  // ── Nav scroll ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ── Mobile nav toggle ──
+  document.getElementById('navToggle').addEventListener('click', () => {
+    nav.classList.toggle('menu-open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => nav.classList.remove('menu-open'));
+  });
+
+  // ── Stars ──
+  const starsContainer = document.getElementById('heroStars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 1;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*70}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+    starsContainer.appendChild(s);
+  }
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Menu tabs ──
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ── Reservation form ──
+  document.getElementById('resForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('resFormWrap').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+
+  // Set min date on reservation input
+  const dateInput = document.querySelector('input[name="date"]');
+  if (dateInput) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.min = tomorrow.toISOString().split('T')[0];
+  }
+
+  // ── AI Chat ──
+  let chatOpen = false;
+  let chatHistory = [];
+  let badgeDismissed = false;
+
+  function toggleChat() {
+    chatOpen ? closeChat() : openChat();
+  }
+  function openChat() {
+    chatOpen = true;
+    document.getElementById('chatPanel').classList.add('open');
+    document.getElementById('chatBadge').style.display = 'none';
+    badgeDismissed = true;
+    document.getElementById('chatInput').focus();
+  }
+  function closeChat() {
+    chatOpen = false;
+    document.getElementById('chatPanel').classList.remove('open');
+  }
+
+  function formatTime() {
+    return new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function appendMessage(role, text) {
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    div.innerHTML = `<div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div><div class="msg-time">${formatTime()}</div>`;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function showTyping() {
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.id = 'typing';
+    div.className = 'typing';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function removeTyping() {
+    const el = document.getElementById('typing');
+    if (el) el.remove();
+  }
+
+  async function sendMessage(text) {
+    if (!text.trim()) return;
+
+    // Hide quick replies after first message
+    document.getElementById('quickReplies').style.display = 'none';
+
+    appendMessage('user', text);
+    chatHistory.push({ role: 'user', content: text });
+
+    const btn = document.getElementById('chatSendBtn');
+    const input = document.getElementById('chatInput');
+    btn.disabled = true;
+    input.disabled = true;
+
+    showTyping();
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: chatHistory })
+      });
+
+      if (!res.ok) throw new Error('Server error');
+      const data = await res.json();
+      removeTyping();
+      appendMessage('bot', data.content);
+      chatHistory.push({ role: 'assistant', content: data.content });
+    } catch {
+      removeTyping();
+      appendMessage('bot', 'Entschuldigung, es gab einen Fehler. Bitte rufen Sie uns direkt an: +49 89 123 456 789');
+    } finally {
+      btn.disabled = false;
+      input.disabled = false;
+      input.focus();
+    }
+  }
+
+  function handleSend() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    sendMessage(text);
+  }
+
+  function sendQuickReply(text) {
+    document.getElementById('chatInput').value = text;
+    handleSend();
+  }
+
+  document.getElementById('chatInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+  });
+</script>
+</body>
+</html>
